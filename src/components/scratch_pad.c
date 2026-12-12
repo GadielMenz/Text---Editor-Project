@@ -170,7 +170,7 @@ PadItem *cur= get_cursor();
 PadItem* new_item= calloc(1,sizeof(PadItem));
 new_item->data=data;
 
-if(head==tail){
+if(head==tail || cur==head){
     head=new_item;
 }
 PadItem* last_item_prev=cur->prev;
