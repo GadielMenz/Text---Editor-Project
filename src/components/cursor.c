@@ -61,7 +61,7 @@ void move_cursor(CursorDir direction){
             if(&cursor==head) head=next;
             next->prev=cursor.prev;
 
-            if(cursor.prev->next!=NULL)cursor.prev->next=next;
+            if(cursor.prev!=NULL && cursor.prev->next!=NULL)cursor.prev->next=next;
             cursor.prev=next;
             cursor.next=next->next;
             if(cursor.next==NULL){
