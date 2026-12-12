@@ -39,6 +39,7 @@ void move_cursor(CursorDir direction){
         if(cursor.prev!=NULL){
             PadItem* prev=cursor.prev;
             if (&cursor==tail) tail=prev;
+          
 
             prev->next=cursor.next;
             cursor.next=prev;
