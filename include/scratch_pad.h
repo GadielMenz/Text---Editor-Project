@@ -24,6 +24,7 @@ extern PadItem* tail;
 void scratch_pad_init();
 
 PadItem* add_item_to_pad(char data);
+void remove_item_from_pad(PadItem *del_item);
 
 bool* get_char_pixel_data(char c);
 

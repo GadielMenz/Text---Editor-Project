@@ -186,5 +186,14 @@ new_item->pixel_data=get_char_pixel_data(data);
 return new_item;
 }
 
+void remove_item_from_pad(PadItem *del_item){
+if(del_item==NULL)return;
+else if(head==del_item)head=del_item->next;
+
+if(del_item->next!=NULL) del_item->next->prev=del_item->prev;
+if(del_item->prev!=NULL) del_item->prev->next=del_item->next;
+
+free(del_item);    
+}
 
 

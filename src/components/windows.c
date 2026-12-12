@@ -18,6 +18,7 @@ size_t get_window_w_or_h(bool is_w){
 static void keyb_input_handler(SDL_Event event){
 
     if(event.type==SDL_EVENT_TEXT_INPUT){
+        printf("Normal Char\n");
         add_item_to_pad(*(event.text.text));
         
     }else switch (event.key.key)
@@ -34,6 +35,14 @@ static void keyb_input_handler(SDL_Event event){
         case SDLK_DOWN:
          
             break;
+        case SDLK_BACKSPACE:
+        case SDLK_DELETE:
+            printf("Backspace\n");
+            remove_item_from_pad(get_cursor()->prev);
+            break;    
+        case SDLK_RETURN:
+            printf("Enter\n");
+            break;    
         
         }
 
